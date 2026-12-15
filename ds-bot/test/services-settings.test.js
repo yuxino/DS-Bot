@@ -261,6 +261,12 @@ test('the sections of the page are spaced apart', () => {
   assert.match(SERVICES_CSS, /\.bt-svc\{display:grid;gap:20px\}/)
 })
 
+test('a long speech status wraps instead of squeezing the label to one glyph', () => {
+  assert.match(SERVICES_CSS, /\.bt-svc-state\{[^}]*white-space:normal/)
+  assert.match(SERVICES_CSS, /\.bt-svc \.bt-set-row>\.bt-set-copy\{[^}]*flex:0 0 auto/)
+  assert.match(SERVICES_CSS, /@container \(max-width:440px\)\{[\s\S]*?\.bt-svc \.bt-set-row>\.bt-set-copy\{width:100%/)
+})
+
 test('selecting DeepSeek dictation uses the existing speech.configure contract', async () => {
   const configured = []
   const speech = {
