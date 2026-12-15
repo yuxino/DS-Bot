@@ -8,17 +8,28 @@ import { hostText, t } from './i18n.js'
 // client's compiled-style entry (index.js) needs no change for this page.
 export const SERVICES_CSS = `
 .bt-svc{display:grid;gap:20px}
-.bt-svc-state{display:flex;align-items:center;gap:6px;font-size:12px;line-height:16px;color:var(--bt-ink-2);white-space:nowrap}
+.bt-svc-state{display:flex;align-items:flex-start;gap:6px;min-width:0;max-width:100%;font-size:12px;line-height:16px;color:var(--bt-ink-2);white-space:normal;overflow-wrap:anywhere}
 .bt-svc-state[data-state=missing]{color:var(--bt-danger)}
-.bt-svc-dot{flex:none;width:7px;height:7px;border-radius:50%;background:var(--bt-ink-3);corner-shape:round}
+.bt-svc-dot{flex:none;width:7px;height:7px;margin-top:4.5px;border-radius:50%;background:var(--bt-ink-3);corner-shape:round}
 .bt-svc-state[data-state=ready] .bt-svc-dot{background:var(--bt-green)}
 .bt-svc-state[data-state=warn] .bt-svc-dot{background:var(--bt-warn)}
 .bt-svc-state[data-state=missing] .bt-svc-dot{background:var(--bt-danger)}
 .bt-svc-line{padding:10px 16px}
-.bt-svc-line .bt-svc-state{white-space:normal;align-items:flex-start}
-.bt-svc-line .bt-svc-dot{margin-top:4.5px}
 .bt-svc-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;min-width:0;max-width:100%}
-@container (max-width:440px){.bt-svc-actions{justify-content:flex-start}}
+.bt-svc-actions>.bt-svc-state{flex:1 1 12em}
+/* A nowrap status is as wide as its sentence, so flex:1 / min-width:0 on the
+   label collapses CJK to one character per line. Keep the label at its own width. */
+.bt-svc .bt-set-row>.bt-set-copy{flex:0 0 auto;width:auto;min-width:min(6.5em,100%);max-width:100%}
+.bt-svc .bt-set-row>.bt-set-control{flex:1 1 0%;min-width:0;max-width:100%}
+@container (max-width:440px){
+  .bt-svc-actions{justify-content:flex-start}
+  .bt-svc .bt-set-row>.bt-set-copy{width:100%;flex:none;min-width:0}
+  .bt-svc .bt-set-row>.bt-set-control{flex:1 1 auto}
+}
+@media (max-width:768px){
+  .bt-svc .bt-set-row>.bt-set-copy{width:100%;flex:none;min-width:0}
+  .bt-svc .bt-set-row>.bt-set-control{flex:1 1 auto}
+}
 .bt-svc-note{font-size:12px;line-height:16px;color:var(--bt-ink-2)}
 .bt-svc :focus-visible{outline:2px solid var(--bt-accent);outline-offset:2px}
 `

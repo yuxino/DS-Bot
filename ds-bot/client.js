@@ -89096,7 +89096,13 @@ var CONNECTORS_PAGE_CSS = `
 @keyframes bt-app-done{0%{opacity:.4;transform:scale(.94)}100%{opacity:1;transform:none}}
 .bt-app[data-signing]{flex-wrap:wrap;padding-bottom:12px}
 .bt-app[data-signing] .bt-app-main{flex-basis:100%;min-height:60px}
-.bt-app[data-signing] .bt-connector-form{flex:1 0 100%;min-width:0}
+.bt-app[data-signing] .bt-connector-form{flex:1 0 100%;box-sizing:border-box;max-width:100%;min-width:0}
+/* The form's 48px indent is content-box padding, so the actions used to paint
+   past the tile. Border-box keeps them inside. The instruction takes the row;
+   Open again and Cancel wrap under it instead of sitting on the wrapped line. */
+.bt-app[data-signing] .bt-connector-form-row{flex-wrap:wrap;justify-content:flex-end;row-gap:8px}
+.bt-app[data-signing] .bt-connector-wait{flex:1 1 100%;margin-right:0;overflow-wrap:anywhere}
+.bt-app[data-signing] .bt-connector-form-row>.bt-input{flex:1 1 140px;width:auto;min-width:0}
 .bt-app-empty{margin:24px 0;text-align:center;font-size:13px;color:var(--bt-ink-3)}
 .bt-app-sub{display:flex;flex-direction:column;gap:12px}
 .bt-app-sub-head{display:flex;align-items:center;gap:4px;margin-left:-6px}
@@ -100640,17 +100646,28 @@ var import_react99 = require("react");
 init_i18n();
 var SERVICES_CSS = `
 .bt-svc{display:grid;gap:20px}
-.bt-svc-state{display:flex;align-items:center;gap:6px;font-size:12px;line-height:16px;color:var(--bt-ink-2);white-space:nowrap}
+.bt-svc-state{display:flex;align-items:flex-start;gap:6px;min-width:0;max-width:100%;font-size:12px;line-height:16px;color:var(--bt-ink-2);white-space:normal;overflow-wrap:anywhere}
 .bt-svc-state[data-state=missing]{color:var(--bt-danger)}
-.bt-svc-dot{flex:none;width:7px;height:7px;border-radius:50%;background:var(--bt-ink-3);corner-shape:round}
+.bt-svc-dot{flex:none;width:7px;height:7px;margin-top:4.5px;border-radius:50%;background:var(--bt-ink-3);corner-shape:round}
 .bt-svc-state[data-state=ready] .bt-svc-dot{background:var(--bt-green)}
 .bt-svc-state[data-state=warn] .bt-svc-dot{background:var(--bt-warn)}
 .bt-svc-state[data-state=missing] .bt-svc-dot{background:var(--bt-danger)}
 .bt-svc-line{padding:10px 16px}
-.bt-svc-line .bt-svc-state{white-space:normal;align-items:flex-start}
-.bt-svc-line .bt-svc-dot{margin-top:4.5px}
 .bt-svc-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;min-width:0;max-width:100%}
-@container (max-width:440px){.bt-svc-actions{justify-content:flex-start}}
+.bt-svc-actions>.bt-svc-state{flex:1 1 12em}
+/* A nowrap status is as wide as its sentence, so flex:1 / min-width:0 on the
+   label collapses CJK to one character per line. Keep the label at its own width. */
+.bt-svc .bt-set-row>.bt-set-copy{flex:0 0 auto;width:auto;min-width:min(6.5em,100%);max-width:100%}
+.bt-svc .bt-set-row>.bt-set-control{flex:1 1 0%;min-width:0;max-width:100%}
+@container (max-width:440px){
+  .bt-svc-actions{justify-content:flex-start}
+  .bt-svc .bt-set-row>.bt-set-copy{width:100%;flex:none;min-width:0}
+  .bt-svc .bt-set-row>.bt-set-control{flex:1 1 auto}
+}
+@media (max-width:768px){
+  .bt-svc .bt-set-row>.bt-set-copy{width:100%;flex:none;min-width:0}
+  .bt-svc .bt-set-row>.bt-set-control{flex:1 1 auto}
+}
 .bt-svc-note{font-size:12px;line-height:16px;color:var(--bt-ink-2)}
 .bt-svc :focus-visible{outline:2px solid var(--bt-accent);outline-offset:2px}
 `;
